@@ -23,6 +23,11 @@ public class MainActvityViewModel extends ViewModel {
     }
 
     public void loadMovies() {
+        // Check: If we already have data, don't fetch it again!
+        if (movieRows.getValue() != null && !movieRows.getValue().isEmpty()) {
+            return;
+        }
+
         MainResponse response = repository.getMoviesData();
         if (response != null) {
             movieRows.setValue(response.getRows());

@@ -1,14 +1,16 @@
 package com.aniket.overthecloud.UI.Activity;
-import android.graphics.Color;
+
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.view.ViewGroup;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.aniket.overthecloud.R;
 import com.aniket.overthecloud.UI.Adapter.RowAdapter;
 import com.aniket.overthecloud.data.repository.MovieRepository;
@@ -17,7 +19,6 @@ import com.aniket.overthecloud.viewmodel.MainActvityViewModel;
 import com.aniket.overthecloud.viewmodel.ViewModelProviderFactory;
 
 public class MainActivity extends AppCompatActivity {
-
     private ActivityMainBinding binding;
     private MainActvityViewModel viewModel;
 
@@ -35,10 +36,16 @@ public class MainActivity extends AppCompatActivity {
 
     private void initUI() {
         // Logo logic
+        int color = androidx.core.content.ContextCompat.getColor(this, R.color.heading);
         String text = getString(R.string.app_logo_text);
         SpannableString spannable = new SpannableString(text);
         spannable.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 8, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        spannable.setSpan(new ForegroundColorSpan(Color.parseColor(String.valueOf(R.color.heading))), 8, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        spannable.setSpan(
+                new ForegroundColorSpan(color),
+                8,
+                text.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        );
         binding.tvAppLogo.setText(spannable);
 
         // RecyclerView

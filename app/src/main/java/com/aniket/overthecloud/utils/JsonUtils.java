@@ -1,8 +1,10 @@
 package com.aniket.overthecloud.utils;
 
 import android.content.Context;
-import java.io.InputStream;
+import android.util.Log;
+
 import java.io.IOException;
+import java.io.InputStream;
 
 public class JsonUtils {
 
@@ -21,6 +23,7 @@ public class JsonUtils {
             json = new String(buffer, "UTF-8");
 
         } catch (IOException ex) {
+            Log.d("JsonUtils","Error in parsing json file");
             ex.printStackTrace();
             return null;
         }
@@ -28,3 +31,5 @@ public class JsonUtils {
         return json;
     }
 }
+//open file, check data size , create a buffer , convert to string , pass the string.
+

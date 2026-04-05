@@ -28,7 +28,6 @@
         <activity
             android:name=".UI.Activity.DetailActivity"
             android:exported="false"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme.OverTheCloud" />
     </application>
 
